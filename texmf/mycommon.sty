@@ -1,4 +1,4 @@
-\ProvidesPackage{mycommon}[2026/11/16 Common/Personal Utility
+\ProvidesPackage{mycommon}[2026/11/18 Common/Personal Utility
 Commands]
 
 \RequirePackage{filehook}
@@ -91,28 +91,41 @@ Commands]
     \RequirePackage{fontspec}
     \setmainfont[%
     Ligatures=TeX,
-    Numbers=OldStyle
+    Numbers=OldStyle,
+    ItalicFont     = *-Italic ,
+    BoldFont       = *-Demi,
+    BoldItalicFont = *-DemiItalic
     ]{LucidaBrightOT}
     \setsansfont[%
     Ligatures=TeX,
     Numbers=OldStyle,
-    RawFeature={+ss01}
+    RawFeature={+ss01},
+    ItalicFont     = *-Italic ,
+    BoldFont       = *-Demi,
+    BoldItalicFont = *-DemiItalic
     ]{LucidaSansOT}
     \RequirePackage{unicode-math}
-    \setmathfont{LucidaBrightMathOT.otf}
-    \setmathfont[version=bold]{LucidaBrightMathOT-Demi.otf}
+    \setmathfont[BoldFont = LucidaBrightMathOT-Demi.otf]{LucidaBrightMathOT.otf}
   \else
     \ifluatex
       \RequirePackage{fontspec}
       \setmainfont[%
       Ligatures=TeX,
-      Numbers=OldStyle
+      Numbers=OldStyle,
+      ItalicFont     = *-Italic,
+      BoldFont       = *-Demi,
+      BoldItalicFont = *-DemiItalic
       ]{LucidaBrightOT}
       \setsansfont[%
       Ligatures=TeX,
       Numbers=OldStyle,
-      RawFeature={+ss01}
+      RawFeature={+ss01},
+      ItalicFont     = *-Italic ,
+      BoldFont       = *-Demi,
+      BoldItalicFont = *-DemiItalic
       ]{LucidaSansOT}
+      \RequirePackage{lua-unicode-math}
+      \setmathfont[BoldFont = LucidaBrightMathOT-Demi.otf]{LucidaBrightMathOT.otf}
     \else
       \RequirePackage[T1]{fontenc}
       \RequirePackage[expert,vargreek,seriftt,T1]{lucidabr}
