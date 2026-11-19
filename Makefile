@@ -29,6 +29,7 @@ NOTES_FILES:=$(wildcard **/notes.tex)
 NOTES_PDFS:=$(patsubst %.tex,%.pdf,$(NOTES_FILES))
 BOOKLETS_PDFS:=$(patsubst %/notes.pdf,%/booklet.pdf,$(NOTES_PDFS))
 RESOURCES_ZIPS:=$(patsubst %/resources/,%/resources.zip,$(wildcard **/resources/))
+SOLVED_ZIPS:=$(patsubst %/resources-solved/,%/resources-solved.zip,$(wildcard **/resources-solved/))
 
 EQUATIONS:=$(wildcard **/*.eqn.tex)
 MML_FILES:=$(patsubst %.eqn.tex,%.mml,$(EQUATIONS))
@@ -47,6 +48,7 @@ NAMED_SPEAKERS:=$(patsubst %/speakers-notes.pdf,speakers-notes/%.pdf,$(SPEAKERS_
 NAMED_NOTES:=$(patsubst %/notes.pdf,notes/%.pdf,$(NOTES_PDFS))
 NAMED_BOOKLETS:=$(patsubst %/booklet.pdf,booklets/%.pdf,$(BOOKLETS_PDFS))
 NAMED_RESOURCES:=$(patsubst %/resources.zip,resources/%.zip,$(RESOURCES_ZIPS))
+NAMED_SOLVED:=$(patsubst %/resources-solved.zip,resources/%-solved.zip,$(SOLVED_ZIPS))
 
 
 # Top-level targets
@@ -67,7 +69,7 @@ print-info:
 	@echo - Notes: $(NOTES_PDFS)
 	@echo - Booklets: $(BOOKLETS_PDFS)
 	@echo - TikZ Figures: $(TIKZFIGS)
-	@echo - Resource Zips: $(RESOURCES_ZIPS)
+	@echo - Resource Zips: $(RESOURCES_ZIPS) $(SOLVED_ZIPS)
 	@echo
 	@echo Available Targets:
 	@echo - all: Build standalone figures, slides, notes, handouts and speaker\'s notes
@@ -137,8 +139,12 @@ booklets/%.pdf: %/booklet.pdf
 	cp $^ $@
 
 .PHONY: named-resources
-named-resources: $(NAMED_RESOURCES)
+named-resources: $(NAMED_RESOURCES) $(NAMED_SOLVED)
 resources/%.zip: %/resources.zip
+	@mkdir -p resources
+	cp $^ $@
+
+resources/%-solved.zip: %/resources-solved.zip
 	@mkdir -p resources
 	cp $^ $@
 
@@ -171,7 +177,7 @@ clean:
 	$(RM) $(SPEAKERS_PDFS)
 	$(RM) $(NOTES_PDFS) $(wildcard **/slide-images.pdf)
 	$(RM) $(BOOKLETS_PDFS)
-	$(RM) $(RESOURCES_ZIPS)
+	$(RM) $(RESOURCES_ZIPS) $(SOLVED_ZIPS)
 	$(RM) $(MML_FILES)
 	$(RM) -r notes speakers-notes handouts slides booklets resources
 
@@ -206,7 +212,7 @@ clean-booklets:
 
 .PHONY: clean-resources
 clean-resources:
-	$(RM) -r $(RESOURCES_ZIPS) resources/
+	$(RM) -r $(RESOURCES_ZIPS) $(SOLVED_ZIPS) resources/
 
 .PHONY: clean-mml
 clean-mml:
@@ -287,9 +293,17 @@ booklets: $(BOOKLETS_PDFS)
 .PHONY: FORCE_ZIP
 
 .PHONY: resources
-resources: $(RESOURCE_ZIPS)
+resources: $(RESOURCES_ZIPS) $(SOLVED_ZIPS)
 
 %/resources.zip: FORCE_ZIP
+	7z u -xr@texmf/zip-excludes.txt $@ $(basename $@)
+	7z l -ba -slt $@ | grep '^Path =' | cut -d' ' -f 3- > original-names.txt
+	cut -d/ -f 1,3- original-names.txt > new-names.txt
+	paste -d'\n' original-names.txt new-names.txt > renames.txt
+	7z rn $@ -ssc @renames.txt
+	$(RM) original-names.txt new-names.txt renames.txt
+
+%/resources-solved.zip: FORCE_ZIP
 	7z u -xr@texmf/zip-excludes.txt $@ $(basename $@)
 	7z l -ba -slt $@ | grep '^Path =' | cut -d' ' -f 3- > original-names.txt
 	cut -d/ -f 1,3- original-names.txt > new-names.txt
