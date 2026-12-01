@@ -296,6 +296,7 @@ booklets: $(BOOKLETS_PDFS)
 resources: $(RESOURCES_ZIPS) $(SOLVED_ZIPS)
 
 %/resources.zip: FORCE_ZIP
+	@$(RM) $@
 	7z u -xr@texmf/zip-excludes.txt $@ $(basename $@)
 	7z l -ba -slt $@ | grep '^Path =' | cut -d' ' -f 3- > original-names.txt
 	cut -d/ -f 1,3- original-names.txt > new-names.txt
@@ -304,6 +305,7 @@ resources: $(RESOURCES_ZIPS) $(SOLVED_ZIPS)
 	$(RM) original-names.txt new-names.txt renames.txt
 
 %/resources-solved.zip: FORCE_ZIP
+	@$(RM) $@
 	7z u -xr@texmf/zip-excludes.txt $@ $(basename $@)
 	7z l -ba -slt $@ | grep '^Path =' | cut -d' ' -f 3- > original-names.txt
 	cut -d/ -f 1,3- original-names.txt > new-names.txt
