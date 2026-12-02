@@ -1,4 +1,4 @@
-\ProvidesPackage{mycommon}[2026/11/30 Common/Personal Utility
+\ProvidesPackage{mycommon}[2026/12/02 Common/Personal Utility
 Commands]
 
 \RequirePackage{filehook}
@@ -179,19 +179,19 @@ Commands]
   \ifxetex
     \RequirePackage{fontspec}
     \setmonofont
-    [ UprightFont    = *-Text ,
-      ItalicFont     = *-Italic ,
-      BoldFont       = *-Bold , 
-      BoldItalicFont = *-BoldItalic ]
+    [ UprightFont    = *-Regular.ttf ,
+      ItalicFont     = *-Italic.ttf ,
+      BoldFont       = *-Bold.ttf , 
+      BoldItalicFont = *-BoldItalic.ttf ]
     {IBMPlexMono}[Scale=MatchLowercase,StylisticSet={2,3}]
   \else
     \ifluatex
       \RequirePackage{fontspec}
       \setmonofont
-      [ UprightFont    = *-Text ,
-        ItalicFont     = *-Italic ,
-        BoldFont       = *-Bold , 
-        BoldItalicFont = *-BoldItalic ]
+      [ UprightFont    = *-Regular.ttf,
+        ItalicFont     = *-Italic.ttf,
+        BoldFont       = *-Bold.ttf, 
+        BoldItalicFont = *-BoldItalic.ttf ]
         {IBMPlexMono}[Scale=MatchLowercase,StylisticSet={2,3}]
     \else
       \RequirePackage[T1]{fontenc}
